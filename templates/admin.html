@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CyberShield AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .number {
+            color: #38bdf8;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .module {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .module h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .module p {
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        a, button {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        a:hover, button:hover {
+            background: #0369a1;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        .logout:hover {
+            background: #b91c1c;
+        }
+
+        .back {
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>CyberShield AI</h1>
+                <p class="subtitle">Administrator Dashboard</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="logout">Logout</button>
+            </form>
+        </header>
+
+        <h2 style="margin-bottom:20px;">System Overview</h2>
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Registered Users</h3>
+                <div class="number">{{ total_users }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Total Login Events</h3>
+                <div class="number">{{ total_logins }}</div>
+            </div>
+
+            <div class="card">
+                <h3>Total Security Alerts</h3>
+                <div class="number">{{ total_alerts }}</div>
+            </div>
+
+            <div class="card">
+                <h3>High Risk Login Events</h3>
+                <div class="number">{{ high_risk_events }}</div>
+            </div>
+
+        </section>
+
+        <h2 style="margin-bottom:20px;">Admin Modules</h2>
+
+        <section class="modules">
+
+            <div class="module">
+                <h2>LoginShield</h2>
+                <p>Monitor demo login events and detect repeated failed attempts.</p>
+                <a href="{{ url_for('loginshield') }}">Open LoginShield</a>
+            </div>
+
+            <div class="module">
+                <h2>Security Alerts</h2>
+                <p>View generated security alerts and their status.</p>
+                <a href="{{ url_for('alerts') }}">View Alerts</a>
+            </div>
+
+            <div class="module">
+                <h2>PhishGuard</h2>
+                <p>Analyze URLs using rule-based checks and the ML model.</p>
+                <a href="{{ url_for('phishguard') }}">Open PhishGuard</a>
+            </div>
+
+            <div class="module">
+                <h2>URL History</h2>
+                <p>View previously analyzed URLs and their risk levels.</p>
+                <a href="{{ url_for('history') }}">View History</a>
+            </div>
+
+        </section>
+
+        <br>
+        <a href="{{ url_for('home') }}" class="back">Back to User Dashboard</a>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoginShield - CyberShield AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1050px;
+            margin: 45px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .panel {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 13px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #e2e8f0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #0284c7;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .message {
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            color: #cbd5e1;
+        }
+
+        .risk {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .normal {
+            color: #4ade80;
+        }
+
+        .medium {
+            color: #facc15;
+        }
+
+        .high {
+            color: #f87171;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px;
+            background: #0f172a;
+            color: #38bdf8;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .status-success {
+            color: #4ade80;
+        }
+
+        .status-failed {
+            color: #f87171;
+        }
+
+        .empty {
+            color: #94a3b8;
+            padding: 20px 0;
+        }
+
+        .note {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>LoginShield</h1>
+            <p class="subtitle">
+                Suspicious Login Activity Monitoring
+            </p>
+        </div>
+
+        <a href="/">← Dashboard</a>
+    </div>
+
+    <div class="panel">
+
+        <h2>Demo Login Event Simulator</h2>
+
+        <p class="subtitle" style="margin-bottom: 22px;">
+            Record a sample login event to test security monitoring.
+        </p>
+
+        <form method="POST" action="/loginshield">
+
+            <label for="username">Demo Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter demo username"
+                required
+            >
+
+            <label for="status">Login Status</label>
+
+            <select id="status" name="status" required>
+                <option value="">Select login status</option>
+                <option value="success">Successful Login</option>
+                <option value="failed">Failed Login</option>
+            </select>
+
+            <button type="submit">
+                Record Login Event
+            </button>
+
+        </form>
+
+        <p class="note">
+            This is a demonstration simulator. It records only
+            usernames and event status. Never enter real passwords.
+        </p>
+
+    </div>
+
+    {% if message %}
+
+    <div class="panel">
+
+        <h2>Event Result</h2>
+
+        <div class="message">
+            {{ message }}
+        </div>
+
+        {% if risk %}
+
+        <p class="risk
+            {% if risk == 'High' %}high
+            {% elif risk == 'Medium' %}medium
+            {% else %}normal{% endif %}">
+
+            Risk Level: {{ risk }}
+
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="panel">
+
+        <h2>Recent Login Activity</h2>
+
+        {% if history %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Status</th>
+                        <th>Event Time</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in history %}
+
+                    <tr>
+                        <td>{{ item[0] }}</td>
+
+                        <td class="{% if item[1] == 'success' %}status-success{% else %}status-failed{% endif %}">
+                            {{ item[1]|upper }}
+                        </td>
+
+                        <td>{{ item[2] }}</td>
+
+                        <td>{{ item[3] }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No login events recorded yet.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

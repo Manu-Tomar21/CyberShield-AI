@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Analysis History - CyberShield AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .table-panel {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+            overflow-wrap: anywhere;
+        }
+
+        tr:hover td {
+            background: #263449;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #4ade80;
+            background: #14532d;
+        }
+
+        .medium {
+            color: #facc15;
+            background: #713f12;
+        }
+
+        .high {
+            color: #f87171;
+            background: #7f1d1d;
+        }
+
+        .invalid {
+            color: #fb923c;
+            background: #7c2d12;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <div>
+            <h1>URL Analysis History</h1>
+            <p class="subtitle">
+                Previously analyzed URLs and their risk reports
+            </p>
+        </div>
+
+        <a href="/">Back to Dashboard</a>
+    </div>
+
+    <div class="table-panel">
+
+        {% if history %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Analysis Time</th>
+                    <th>Risk Level</th>
+                    <th>Risk Score</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in history %}
+
+                <tr>
+                    <td>{{ item[0] }}</td>
+
+                    <td>{{ item[1] }}</td>
+
+                    <td>
+                        <span class="badge
+                            {% if item[2] == 'Low' %}low
+                            {% elif item[2] == 'Medium' %}medium
+                            {% elif item[2] == 'High' %}high
+                            {% else %}invalid{% endif %}">
+
+                            {{ item[2] }}
+
+                        </span>
+                    </td>
+
+                    <td>{{ item[3] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No URL Analysis Records Found</h3>
+            <p>Analyze a URL in PhishGuard to see its history here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="/" class="back">← Return to Dashboard</a>
+
+</div>
+
+</body>
+</html>

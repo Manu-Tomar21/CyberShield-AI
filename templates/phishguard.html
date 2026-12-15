@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard - CyberShield AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        .nav a {
+            color: #38bdf8;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .panel {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        input:focus {
+            outline: 2px solid #0284c7;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 24px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .result {
+            margin-top: 25px;
+        }
+
+        .risk-card {
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            background: #0f172a;
+            border: 1px solid #475569;
+        }
+
+        .risk-level {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .low {
+            color: #4ade80;
+        }
+
+        .medium {
+            color: #facc15;
+        }
+
+        .high {
+            color: #f87171;
+        }
+
+        .invalid {
+            color: #fb923c;
+        }
+
+        .score {
+            color: #38bdf8;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .ml-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .ml-title {
+            color: #38bdf8;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .ml-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 13px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .ml-row:last-child {
+            border-bottom: none;
+        }
+
+        .ml-label {
+            color: #94a3b8;
+        }
+
+        .ml-value {
+            font-weight: bold;
+            color: #e2e8f0;
+        }
+
+        .probability {
+            font-size: 19px;
+        }
+
+        .phishing {
+            color: #f87171;
+        }
+
+        .legitimate {
+            color: #4ade80;
+        }
+
+        .reason-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .reason-list li {
+            background: #1e293b;
+            border-left: 4px solid #38bdf8;
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .notice {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .warning {
+            background: #422006;
+            border: 1px solid #92400e;
+            color: #fde68a;
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 15px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>PhishGuard</h1>
+
+            <p class="subtitle">
+                AI-Based URL Phishing Detection Module
+            </p>
+        </div>
+
+        <div class="nav">
+            <a href="/">Dashboard</a>
+            <a href="/history">URL History</a>
+        </div>
+
+    </div>
+
+    <!-- URL INPUT PANEL -->
+
+    <div class="panel">
+
+        <h2>Analyze a URL</h2>
+
+        <p class="description">
+            Enter a URL to analyze its characteristics using
+            Machine Learning and rule-based security checks.
+        </p>
+
+        <form method="POST" action="/phishguard">
+
+            <label for="url">Website URL</label>
+
+            <input
+                type="text"
+                id="url"
+                name="url"
+                placeholder="https://example.com"
+                value="{{ submitted_url }}"
+                required
+            >
+
+            <button type="submit">
+                Analyze URL
+            </button>
+
+        </form>
+
+        <p class="notice">
+            PhishGuard analyzes URL text only. It does not visit
+            the submitted website or verify its live content.
+        </p>
+
+    </div>
+
+    <!-- ANALYSIS RESULT -->
+
+    {% if risk is not none %}
+
+    <div class="panel result">
+
+        <h2>Analysis Result</h2>
+
+        <!-- FINAL RISK -->
+
+        <div class="risk-card">
+
+            <p>Final Detected Risk Level</p>
+
+            <div class="risk-level
+                {% if risk == 'Low' %}low
+                {% elif risk == 'Medium' %}medium
+                {% elif risk == 'High' %}high
+                {% else %}invalid{% endif %}">
+
+                {{ risk }}
+
+            </div>
+
+            <p>Rule-Based Risk Score</p>
+
+            <div class="score">
+                {{ score if score is not none else 0 }}
+            </div>
+
+        </div>
+
+        <!-- MACHINE LEARNING RESULT -->
+
+        <div class="ml-card">
+
+            <h3 class="ml-title">
+                Machine Learning Analysis
+            </h3>
+
+            {% if model_available and ml_prediction %}
+
+                <div class="ml-row">
+
+                    <span class="ml-label">
+                        ML Prediction
+                    </span>
+
+                    <span class="ml-value
+                        {% if ml_prediction == 'Phishing' %}
+                            high
+                        {% else %}
+                            low
+                        {% endif %}">
+
+                        {{ ml_prediction }}
+
+                    </span>
+
+                </div>
+
+                {% if phishing_probability is not none %}
+
+                    {% set phishing_percent = phishing_probability %}
+                    {% set legitimate_percent = 100 - phishing_probability %}
+
+                    <div class="ml-row">
+
+                        <span class="ml-label">
+                            Phishing Probability
+                        </span>
+
+                        <span class="ml-value probability phishing">
+                            {{ "%.2f"|format(phishing_percent) }}%
+                        </span>
+
+                    </div>
+
+                    <div class="ml-row">
+
+                        <span class="ml-label">
+                            Legitimate Probability
+                        </span>
+
+                        <span class="ml-value probability legitimate">
+                            {{ "%.2f"|format(legitimate_percent) }}%
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+                <p class="notice">
+                    Both probabilities represent the model's estimated
+                    classification probabilities. They are not guarantees
+                    that a website is safe or malicious.
+                </p>
+
+            {% elif not model_available %}
+
+                <p class="warning">
+                    Machine Learning model is unavailable.
+                    Rule-based analysis is being used instead.
+                </p>
+
+            {% else %}
+
+                <p class="description">
+                    Machine Learning prediction could not
+                    be generated for this URL.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- DETECTION REASONS -->
+
+        <h2>Detection Reasons</h2>
+
+        {% if reasons %}
+
+            <ul class="reason-list">
+
+                {% for reason in reasons %}
+
+                    <li>{{ reason }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% else %}
+
+            <p class="description">
+                No suspicious indicators detected.
+            </p>
+
+        {% endif %}
+
+        <p class="notice">
+            Important: A Low risk result does not guarantee
+            that a URL is safe. Always verify unfamiliar
+            websites before trusting them.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

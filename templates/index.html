@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield AI - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .user-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+        }
+
+        .user-bar p {
+            color: #cbd5e1;
+        }
+
+        .role-label {
+            color: #38bdf8;
+            margin-left: 8px;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #b91c1c;
+        }
+
+        .flash-message {
+            background: #334155;
+            color: #bae6fd;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="user-bar">
+        <p>
+            Logged in as:
+            <strong>{{ session.get('username', 'User') }}</strong>
+
+            <span class="role-label">
+                ({{ current_role|capitalize }})
+            </span>
+        </p>
+
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="header">
+        <h1>CyberShield AI</h1>
+        <p class="subtitle">
+            AI-Based Phishing and Suspicious Login Detection System
+        </p>
+    </div>
+
+    {% if current_role == 'admin' %}
+
+        <h2 class="section-title">System Overview</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Login Attempts</h3>
+                <p>{{ total_logins }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Failed Login Attempts</h3>
+                <p>{{ failed_logins }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>High Risk Login Events</h3>
+                <p>{{ high_risk_events }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Security Alerts</h3>
+                <p>{{ total_alerts }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total URLs Analyzed</h3>
+                <p>{{ total_urls }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>High Risk URLs</h3>
+                <p>{{ high_risk_urls }}</p>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <h2 class="section-title">Security Modules</h2>
+
+    <div class="module-grid">
+
+        {% if current_role == 'admin' %}
+
+            <div class="module-card">
+                <h2>Admin Dashboard</h2>
+                <p>Manage and monitor the overall CyberShield AI system.</p>
+                <a href="{{ url_for('admin_dashboard') }}">
+                    Open Admin Dashboard →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <h2>LoginShield</h2>
+                <p>Monitor demo login events and identify suspicious login activity.</p>
+                <a href="{{ url_for('loginshield') }}">
+                    Open LoginShield →
+                </a>
+            </div>
+
+            <div class="module-card">
+                <h2>Security Alerts</h2>
+                <p>View generated alerts for suspicious activities.</p>
+                <a href="{{ url_for('alerts') }}">
+                    View Alerts →
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="module-card">
+            <h2>PhishGuard</h2>
+            <p>Analyze URLs and detect potentially phishing websites using Machine Learning.</p>
+            <a href="{{ url_for('phishguard') }}">
+                Open PhishGuard →
+            </a>
+        </div>
+
+        <div class="module-card">
+            <h2>URL Analysis History</h2>
+            <p>View previously analyzed URLs and their risk levels.</p>
+            <a href="{{ url_for('history') }}">
+                View History →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        CyberShield AI | AI-Based Security Monitoring System
+    </div>
+
+</div>
+
+</body>
+</html>
